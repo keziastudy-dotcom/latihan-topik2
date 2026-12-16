@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan TOPIK II</title>
+<meta name="claude:search" content="Situs latihan TOPIK II (ujian bahasa Korea) dengan soal membaca, menyimak dengan suara peramban, dan menulis. Jawaban ditandai seperti lembar jawaban dan disertai pembahasan bahasa Indonesia.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#17233f;--mute:#566079;--line:#e6a9bd;--pink:#b8285c;--ok:#176b4d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111828;--card:#19223a;--ink:#eaf0fc;--mute:#a9b4cc;--line:#6d3b53;--pink:#ff8db4;--ok:#6fd6ab;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111828;--card:#19223a;--ink:#eaf0fc;--mute:#a9b4cc;--line:#6d3b53;--pink:#ff8db4;--ok:#6fd6ab;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font:700 2rem/1.2 "Gowun Batang",serif;margin:0}
+header p{color:var(--mute);margin:.3rem 0 1.2rem}
+nav{display:flex;gap:.25rem;border-bottom:2px solid var(--pink)}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.5rem .9rem;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+nav button{border-bottom:0;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:var(--bg);font-weight:600}
+article{background:var(--card);border:1px solid var(--line);padding:1.1rem;margin-top:1rem}
+h2{font-size:1rem;margin:0 0 .6rem}
+.ko{font-family:"Gowun Batang",serif;font-size:1.08rem;white-space:pre-line}
+.opt{display:flex;gap:.7rem;width:100%;text-align:left;margin-top:.45rem}
+.opt b{flex:none;width:1.6rem;height:1.6rem;border:2px solid var(--pink);border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:var(--pink)}
+.opt.pick b{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.opt.right{border:2px solid var(--ok)}.opt.wrong{border:2px dashed var(--pink)}
+.note{border-top:1px solid var(--line);margin-top:.9rem;padding-top:.7rem}
+.score{margin:1rem 0 0;font-weight:600}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem;margin:.3rem 0 .7rem}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Latihan TOPIK II</h1><p>Soal latihan buatan sendiri, bukan soal ujian resmi.</p></header>
+<nav role="tablist"></nav>
+<p class="score" aria-live="polite"></p>
+<div id="list"></div>
+</main>
+<script>
+const R=[
+["빈칸에 알맞은 것을 고르십시오.","비가 (   ) 우산을 가지고 가세요.",["올지도 모르니까","오는 바람에","온 덕분에","오자마자"],0,"-(으)ㄹ지도 모르다 = mungkin saja. Dipakai untuk berjaga-jaga."],
+["밑줄 친 부분과 의미가 비슷한 것을 고르십시오.","열심히 [공부한 덕분에] 시험에 합격했다.",["공부한 채로","공부한 탓에","공부한 결과","공부하는 동안"],2,"-ㄴ 덕분에 menyatakan sebab yang hasilnya baik; -ㄴ 결과 paling dekat."],
+["빈칸에 알맞은 것을 고르십시오.","아무리 (   ) 약속은 꼭 지켜야 한다.",["바쁘니까","바빠도","바쁘려면","바쁘더니"],1,"아무리 -아/어도 = sesibuk apa pun."],
+["내용과 같은 것을 고르십시오.","시립 도서관은 다음 달부터 평일 운영 시간을 밤 10시까지 연장한다. 퇴근 후 이용하려는 직장인들의 요청이 많았기 때문이다. 주말 운영 시간은 그대로이다.",["주말에도 밤 10시까지 연다.","지금도 평일에 밤 10시까지 연다.","직장인들은 도서관 이용을 원하지 않았다.","평일 운영 시간이 길어질 것이다."],3,"연장한다 = diperpanjang, berlaku mulai bulan depan untuk hari kerja."],
+["글의 주제로 알맞은 것을 고르십시오.","많은 사람들이 잠을 줄여 공부한다. 그러나 잠을 자는 동안 뇌는 낮에 배운 것을 정리한다. 충분히 자야 오래 기억할 수 있다.",["공부 시간을 늘려야 한다.","기억을 잘하려면 충분히 자야 한다.","낮잠은 피해야 한다.","뇌는 잘 때 활동을 멈춘다."],1,"Gagasan utama ada setelah 그러나."]];
+const L=[
+["여자의 다음 행동을 고르십시오.","남: 회의실에 의자가 좀 모자라는데요.\n여: 그래요? 제가 옆 사무실에서 가져올게요.",["회의를 시작한다","의자를 가져온다","회의실을 바꾼다","사무실을 청소한다"],1,"제가 가져올게요 = saya akan mengambilnya."],
+["이어질 말을 고르십시오.","남: 주말에 등산 간다면서요?\n여: 네, 그런데 비가 온다고 해서 걱정이에요.\n남: ______",["산이 정말 높았어요.","어제 비가 많이 왔어요.","날씨를 다시 확인해 보세요.","등산화를 잘 샀네요."],2,"Menanggapi kekhawatiran dengan saran."],
+["내용과 같은 것을 고르십시오.","여: 안내 말씀 드립니다. 오늘 오후 2시부터 4시까지 엘리베이터를 점검합니다. 점검 중에는 계단을 이용해 주시기 바랍니다.",["점검은 오전에 한다.","점검 중에는 계단을 써야 한다.","점검은 내일 한다.","계단을 점검한다."],1,"계단을 이용해 주시기 바랍니다 = mohon gunakan tangga."],
+["남자의 중심 생각을 고르십시오.","여: 요즘은 다들 온라인으로 책을 사잖아.\n남: 그래도 나는 서점에 가는 게 좋아. 직접 읽어 봐야 나한테 맞는 책인지 알 수 있거든.",["온라인 서점이 더 싸다.","책은 직접 보고 골라야 좋다.","서점이 더 많아져야 한다.","책을 많이 읽어야 한다."],1,"직접 읽어 봐야 = harus membacanya langsung dulu."]];
+const W=[
+["51번 유형: ㉠에 알맞은 말을 쓰십시오.","제목: 모임 시간 변경\n이번 주 모임 시간이 6시에서 7시로 바뀌었습니다. 시간이 바뀌어서 ( ㉠ ). 참석이 가능한지 답장해 주시기 바랍니다.","죄송합니다 / 미안합니다. Ragam formal -습니다 harus konsisten.",0],
+["52번 유형: ㉠에 알맞은 말을 쓰십시오.","운동은 건강에 좋다. 그러나 무리하게 운동하는 것이 항상 ( ㉠ ). 오히려 몸을 다칠 수 있기 때문이다.","좋은 것은 아니다. Pola -은/는 것은 아니다 cocok dengan 항상.",0],
+["54번 유형: 600~700자로 쓰십시오.","인터넷이 우리 생활에 주는 좋은 점과 문제점은 무엇입니까? 문제점을 줄이려면 어떻게 해야 합니까?","Kerangka: pendahuluan, kelebihan (장점), masalah (문제점), solusi (해결 방안), penutup. Pakai gaya -다/-ㄴ다.",1]];
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const tabs={Membaca:R,Menyimak:L,Menulis:W},done={},draft={};let cur="Membaca";
+let best={};try{best=JSON.parse(localStorage.getItem("topik"))||{}}catch(e){}
+function score(){const s=$(".score");if(cur==="Menulis"){s.textContent="Tulis jawabanmu, lalu bandingkan dengan contohnya.";return}
+const d=tabs[cur],a=d.map((q,i)=>done[cur+i]),n=a.filter(x=>x!=null).length,k=a.filter((x,i)=>x===d[i][3]).length;
+if(n===d.length&&!(best[cur]>=k)){best[cur]=k;try{localStorage.setItem("topik",JSON.stringify(best))}catch(e){}}
+s.textContent=`Benar ${k} dari ${n} terjawab (total ${d.length} soal)`+(best[cur]!=null?`. Skor terbaik: ${best[cur]}`:"")}
+function speak(t,msg){if(!window.speechSynthesis){msg.textContent="Peramban ini tidak mendukung suara.";return}
+speechSynthesis.cancel();const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ko"));
+msg.textContent=v?"":"Jika tidak terdengar, pasang suara bahasa Korea di perangkatmu.";
+t.split("\n").forEach(line=>{const u=new SpeechSynthesisUtterance(line.replace(/^[남여]:\s*/,"").replace("______",""));u.lang="ko-KR";u.rate=.85;if(v)u.voice=v;u.pitch=line.startsWith("남")?.8:1.15;speechSynthesis.speak(u)})}
+function choice(q,i){const a=el("article"),key=cur+i,pick=done[key];
+a.append(el("h2","",`${i+1}. ${q[0]}`));
+const audio=cur==="Menyimak";
+if(audio){const b=el("button","","Putar audio"),m=el("small");b.onclick=()=>speak(q[1],m);a.append(b," ",m)}
+if(!audio||pick!=null)a.append(el("p","ko",q[1]));
+q[2].forEach((o,j)=>{const b=el("button","opt");b.append(el("b","",j+1),el("span","ko",o));
+if(pick!=null){b.disabled=true;if(j===pick)b.classList.add("pick",j===q[3]?"right":"wrong");if(j===q[3])b.classList.add("right")}
+b.onclick=()=>{done[key]=j;a.replaceWith(choice(q,i));score()};a.append(b)});
+if(pick!=null)a.append(el("p","note",(pick===q[3]?"Benar. ":`Belum tepat, jawabannya nomor ${q[3]+1}. `)+q[4]));
+return a}
+function write(q,i){const a=el("article");a.append(el("h2","",q[0]),el("p","ko",q[1]));
+const f=el(q[3]?"textarea":"input"),c=el("small"),b=el("button","","Lihat contoh"),n=el("p","note",q[2]);
+if(q[3])f.rows=10;else f.type="text";f.value=draft[i]||"";f.setAttribute("aria-label","Jawabanmu");
+const count=()=>{draft[i]=f.value;c.textContent=q[3]?`${f.value.length} karakter (termasuk spasi) `:""};f.oninput=count;count();
+n.hidden=true;b.onclick=()=>n.hidden=!n.hidden;a.append(f,c,b,n);return a}
+function show(){if(window.speechSynthesis)speechSynthesis.cancel();
+const nav=$("nav");nav.textContent="";Object.keys(tabs).forEach(t=>{const b=el("button","",t);b.role="tab";b.setAttribute("aria-selected",t===cur);b.onclick=()=>{cur=t;show()};nav.append(b)});
+const l=$("#list");l.textContent="";tabs[cur].forEach((q,i)=>l.append(cur==="Menulis"?write(q,i):choice(q,i)));
+if(cur!=="Menulis"){const r=el("button","","Ulangi bagian ini");r.style.marginTop="1rem";r.onclick=()=>{tabs[cur].forEach((q,i)=>delete done[cur+i]);show()};l.append(r)}score()}
+show();
+</script>
+</body>
+</html>
